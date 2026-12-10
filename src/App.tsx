@@ -1,15 +1,36 @@
-import AmountData from './components/AmountData.tsx';
-import Summation from './components/Summation.tsx';
 import { useState } from 'react';
-import './App.css';
+import Header from './components/Header';
+import UserInput from './components/UserInput';
+import Results from './components/Results';
 
 function App() {
-  const [finalAmount, setFinalAmount] = useState<number | null>(null);
+  const [userInput, setUserInput] = useState({
+    initialInvestment: 1000,
+    annualInvestment: 1200,
+    expectedReturn: 6,
+    duration: 10,
+  });
+
+  function onHandleUserInput(
+    investmentDigits: keyof typeof userInput,
+    userText: string,
+  ) {
+    setUserInput((prev) => {
+      return {
+        ...prev,
+        [investmentDigits]: +userText,
+      };
+    });
+  }
+
+  const inputIsValid = userInput.duration >= 1;
 
   return (
-    <div className="layout">
-      <AmountData onCalculate={setFinalAmount} />
-      {finalAmount && <Summation summaryAmount={finalAmount} />}
+    <div>
+      <Header />
+      <UserInput onChange={onHandleUserInput} userInput={userInput} />
+      {!inputIsValid && <p>Please enter a duration greater than zero</p>}
+      {inputIsValid && <Results userInput={userInput} />}
     </div>
   );
 }
