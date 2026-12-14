@@ -3,7 +3,6 @@ import Header from './components/Header';
 import UserInput from './components/UserInput';
 import Results from './components/Results';
 
-
 function App() {
   const [userInput, setUserInput] = useState({
     initialInvestment: 1000,
@@ -27,10 +26,12 @@ function App() {
   const inputIsValid = userInput.duration >= 1;
 
   return (
-    <div>
+    <div className="px-4 md:px-8 lg:px-0">
       <Header />
       <UserInput onChange={onHandleUserInput} userInput={userInput} />
-      {!inputIsValid && <p>Please enter a duration greater than zero</p>}
+      {!inputIsValid && (
+        <p className="text-center">Please enter a duration greater than zero</p>
+      )}
       {inputIsValid && <Results userInput={userInput} />}
     </div>
   );
