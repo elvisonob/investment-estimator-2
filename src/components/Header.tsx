@@ -2,7 +2,7 @@ import logo from '../assets/investment-calculator-logo.png';
 
 export default function Header() {
   return (
-    <header className="text-center my-12 mx-auto">
+    <header className="text-center my-6 mx-auto">
       <img
         className="inline w-20 h-20 bg-transparent object-contain "
         src={logo}

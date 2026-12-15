@@ -17,11 +17,18 @@ export function calculateInvestmentResults({
   for (let i = 0; i < duration; i++) {
     const interestEarnedInYear = investmentValue * (expectedReturn / 100);
     investmentValue += interestEarnedInYear + annualInvestment;
+
+    const investedCapital = initialInvestment + annualInvestment * (i + 1);
+
+    const totalInterest = investmentValue - investedCapital;
+
     annualData.push({
       year: i + 1,
       interest: interestEarnedInYear,
       valueEndOfYear: investmentValue,
       annualInvestment: annualInvestment,
+      investedCapital,
+      totalInterest,
     });
   }
 

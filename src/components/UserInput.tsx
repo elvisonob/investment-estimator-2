@@ -17,8 +17,8 @@ const inputClasses =
 
 function UserInput({ onChange, userInput }: UserInputProps) {
   return (
-    <section className="p-4 max-w-[30rem] my-8 mx-auto rounded bg-gradient-to-b from-[#307e6c] to-[#2b996d] space-y-6 md:space-y-0">
-      <div className="flex flex-col md:flex-row justify-evenly gap-6">
+    <section className="p-6 w-full my-6 rounded-lg bg-gradient-to-b from-[#307e6c] to-[#2b996d] space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <p>
           <Label htmlFor="initialInvestment">Initial Investment</Label>
           <input
@@ -43,9 +43,9 @@ function UserInput({ onChange, userInput }: UserInputProps) {
           />
         </p>
       </div>
-      <div className="flex flex-col md:flex-row justify-evenly gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <p>
-          <Label htmlFor="expectedReturn">Expected Return</Label>
+          <Label htmlFor="expectedReturn">Expected Return (%)</Label>
           <input
             id="expectedReturn"
             className={inputClasses}
@@ -57,7 +57,7 @@ function UserInput({ onChange, userInput }: UserInputProps) {
         </p>
 
         <p>
-          <Label htmlFor="duration">Duration</Label>
+          <Label htmlFor="duration">Duration (Years)</Label>
           <input
             id="duration"
             className={inputClasses}
