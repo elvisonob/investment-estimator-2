@@ -7,7 +7,7 @@ export default function Label({ children, htmlFor }: LabelProps) {
   return (
     <label
       htmlFor={htmlFor}
-      className="block mb-2 font-roboto text-xs font-bold uppercase"
+      className="block mb-2 text-sm font-semibold text-emerald-100"
     >
       {children}
     </label>

@@ -4,6 +4,7 @@ import UserInput from './components/UserInput';
 import Results from './components/Results';
 import { calculateInvestmentResults } from './util/investment';
 import InvestmentChart from './components/InvestmentChart';
+import InvestmentSummary from './components/InvestmentSummary';
 
 function App() {
   const [userInput, setUserInput] = useState({
@@ -47,6 +48,7 @@ function App() {
 
       {inputIsValid && (
         <>
+          <InvestmentSummary financialResults={financialResults} />
           <InvestmentChart financialResults={financialResults} />
           <Results
             key={userInput.duration}

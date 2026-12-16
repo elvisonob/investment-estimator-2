@@ -13,11 +13,11 @@ type UserInputProps = {
 };
 
 const inputClasses =
-  'w-full p-2 border border-[#76c0ae] rounded bg-transparent text-[#c2e9e0] text-base';
+  'w-full px-4 py-3 rounded-lg bg-[#183a32] border border-[#487d6d] text-white text-base font-medium outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent transition-colors duration-200';
 
 function UserInput({ onChange, userInput }: UserInputProps) {
   return (
-    <section className="p-6 w-full my-6 rounded-lg bg-gradient-to-b from-[#307e6c] to-[#2b996d] space-y-4">
+    <section className="w-full my-6 p-6 rounded-xl bg-gradient-to-br from-[#254c40] to-[#1c382f] border border-[#376353] shadow-lg space-y-5">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <p>
           <Label htmlFor="initialInvestment">Initial Investment</Label>

@@ -4,14 +4,21 @@ import App from './App';
 
 test('displays all investment input fields on initial render', () => {
   render(<App />);
-  const initialInvestment = screen.getByText(/initial investment/i);
-  const annualInvestment = screen.getByText(/annual investment/i);
-  const expectedReturn = screen.getByText(/expected return/i);
-  const duration = screen.getByText(/duration/i);
+  const initialInvestment = screen.getByRole('spinbutton', {
+    name: /initial investment/i,
+  });
+  const annualInvestment = screen.getByRole('spinbutton', {
+    name: /annual investment/i,
+  });
+  const expectedReturn = screen.getByRole('spinbutton', {
+    name: /expected return/i,
+  });
+  const duration = screen.getByRole('spinbutton', { name: /duration/i });
   expect(initialInvestment).toBeInTheDocument();
   expect(annualInvestment).toBeInTheDocument();
   expect(expectedReturn).toBeInTheDocument();
   expect(duration).toBeInTheDocument();
+  expect(duration).toHaveValue(15);
 });
 
 test('displays error message when duration is zero', async () => {
@@ -30,7 +37,6 @@ test('displays error message when duration is zero', async () => {
 });
 
 test('displays pagination when the default duration is 15 years', () => {
-  
   //Arrange
   render(<App />);
   const prevButton = screen.getByRole('button', { name: /previous/i });
