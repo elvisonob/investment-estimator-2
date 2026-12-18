@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import user from '@testing-library/user-event';
-import App from './App';
+import InvestmentCalculator from './InvestmentCalculator';
 
 test('displays all investment input fields on initial render', () => {
-  render(<App />);
+  render(<InvestmentCalculator />);
   const initialInvestment = screen.getByRole('spinbutton', {
     name: /initial investment/i,
   });
@@ -22,7 +22,7 @@ test('displays all investment input fields on initial render', () => {
 });
 
 test('displays error message when duration is zero', async () => {
-  render(<App />);
+  render(<InvestmentCalculator />);
 
   const durationInput = screen.getByRole('spinbutton', { name: /duration/i });
 
@@ -38,7 +38,7 @@ test('displays error message when duration is zero', async () => {
 
 test('displays pagination when the default duration is 15 years', () => {
   //Arrange
-  render(<App />);
+  render(<InvestmentCalculator />);
   const prevButton = screen.getByRole('button', { name: /previous/i });
   const nextButton = screen.getByRole('button', { name: /next/i });
   const paginationText = screen.getByText(/page 1 of 2/i);
@@ -51,7 +51,7 @@ test('displays pagination when the default duration is 15 years', () => {
 
 test('displays pagination when duration increases from 10 to 11 years', async () => {
   // Arrange
-  render(<App />);
+  render(<InvestmentCalculator />);
 
   const durationInput = screen.getByRole('spinbutton', { name: /duration/i });
 
