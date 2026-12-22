@@ -1,10 +1,25 @@
+import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
 import InvestmentCalculator from './pages/InvestmentCalculator';
+import ThemeToggle from './components/ThemeToggle';
 
 function App() {
+  const [isDarkMode, setIsDarkMode] = useState(true);
+
+  function handleThemeToggle() {
+    setIsDarkMode((prev) => !prev);
+  }
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDarkMode);
+  }, [isDarkMode]);
+
   return (
     <BrowserRouter>
+      <div className="flex justify-end px-6 pt-4">
+        <ThemeToggle isDarkMode={isDarkMode} onToggle={handleThemeToggle} />
+      </div>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/calculator" element={<InvestmentCalculator />} />
