@@ -22,7 +22,7 @@ function Results({ financialResults }: ResultProps) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[500px] my-4 table-fixed border-separate border-spacing-x-4 border-spacing-y-3 text-center">
-        <thead className="text-xs text-[#83e6c0]">
+        <thead className="text-xs text-emerald-800 dark:text-[#83e6c0]">
           <tr>
             <th>Year</th>
             <th>Investment Value</th>
@@ -31,7 +31,7 @@ function Results({ financialResults }: ResultProps) {
             <th>Invested Capital</th>
           </tr>
         </thead>
-        <tbody className="font-roboto text-sm text-[#c2e9e0]">
+        <tbody className="font-roboto text-sm text-gray-800 dark:text-[#c2e9e0]">
           {paginatedResults.map((yearData) => {
             return (
               <tr key={yearData.year}>
@@ -64,7 +64,7 @@ function Results({ financialResults }: ResultProps) {
             type="button"
             disabled={currentPage === totalPages}
             onClick={() => setCurrentPage((prev) => prev + 1)}
-            className="px-4 py-2 rounded bg-[#307e6c] disabled:opacity-40"
+            className="px-4 py-2 rounded bg-emerald-700 text-white dark:bg-[#307e6c] dark:text-[#e1eeeb] disabled:opacity-40"
           >
             Next
           </button>

@@ -4,7 +4,11 @@
 @tailwind utilities;
 @layer base {
     body {
-        @apply m-0 font-quicksand antialiased min-h-screen text-[#e1eeeb];
+        @apply m-0 font-quicksand antialiased min-h-screen text-gray-900 transition-colors duration-300;
+        background: radial-gradient(#ffffff, #ecfdf5);
+    }
+    .dark body {
+        @apply text-[#e1eeeb];
         background: radial-gradient(#303b37, #1a1f1d);
     }
 }
