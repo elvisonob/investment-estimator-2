@@ -15,31 +15,32 @@ type UserInputProps = {
 };
 
 const inputWrapperClasses = (error: string) =>
-  `flex items-center gap-2 px-4 rounded-lg bg-[#183a32] border focus-within:ring-2 ${
+  `flex items-center gap-2 px-4 rounded-lg bg-white dark:bg-[#183a32] border focus-within:ring-2 ${
     error
-      ? 'border-red-400 focus-within:ring-red-400'
-      : 'border-[#487d6d] focus-within:ring-emerald-400'
+      ? 'border-red-500 focus-within:ring-red-400'
+      : 'border-emerald-600 dark:border-[#487d6d] focus-within:ring-emerald-400'
   }`;
 
 const inputClasses =
-  'w-full min-w-0 py-3 bg-transparent text-white text-base font-medium outline-none';
+  'w-full min-w-0 py-3 bg-transparent text-gray-900 dark:text-white text-base font-medium outline-none';
 
-const indicatorClasses = 'text-emerald-300 font-bold shrink-0';
+const indicatorClasses =
+  ' text-emerald-700 dark:text-emerald-300 font-bold shrink-0';
 
-const errorClasses = 'mt-2 text-sm font-medium text-red-300';
+const errorClasses = 'mt-2 text-sm font-medium text-red-700 dark:text-red-300';
 
 function UserInput({ onChange, userInput, onReset, errors }: UserInputProps) {
   return (
-    <section className="w-full my-6 p-6 rounded-xl bg-gradient-to-br from-[#254c40] to-[#1c382f] border border-[#376353] shadow-lg space-y-5">
+    <section className="w-full my-6 p-6 rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100 dark:from-[#254c40] dark:to-[#1c382f] border border-emerald-200 dark:border-[#376353] shadow-lg space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-bold text-emerald-100">
+        <h2 className="text-xl font-bold text-emerald-900 dark:text-emerald-100">
           Investment details
         </h2>
 
         <button
           type="button"
           onClick={onReset}
-          className="flex items-center gap-2 rounded-full border border-emerald-300 px-4 py-2 text-sm font-semibold text-emerald-200 hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-300 transition-colors"
+          className="flex items-center gap-2 rounded-full border border-emerald-700 dark:border-emerald-300 px-4 py-2 text-sm font-semibold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors"
         >
           <span aria-hidden="true">↺</span>
           Reset to defaults
