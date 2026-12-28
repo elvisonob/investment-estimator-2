@@ -3,12 +3,30 @@
 @tailwind components;
 @tailwind utilities;
 @layer base {
-    body {
-        @apply m-0 font-quicksand antialiased min-h-screen text-gray-900 transition-colors duration-300;
-        background: radial-gradient(#ffffff, #ecfdf5);
-    }
-    .dark body {
-        @apply text-[#e1eeeb];
-        background: radial-gradient(#303b37, #1a1f1d);
-    }
+  body {
+    @apply m-0 font-quicksand antialiased min-h-screen text-gray-900 transition-colors duration-300;
+    background: radial-gradient(#ffffff, #ecfdf5);
+  }
+  .dark body {
+    @apply text-[#e1eeeb];
+    background: radial-gradient(#303b37, #1a1f1d);
+  }
+}
+
+:root {
+  --chart-grid: #d1d5db;
+  --chart-axis: #374151;
+  --chart-investment: #047857;
+  --chart-capital: #2563eb;
+  --chart-tooltip: #ffffff;
+  --chart-border: #a7f3d0;
+}
+
+.dark {
+  --chart-grid: #40554d;
+  --chart-axis: #c2e9e0;
+  --chart-investment: #83e6c0;
+  --chart-capital: #7dd3fc;
+  --chart-tooltip: #1a1f1d;
+  --chart-border: #76c0ae;
 }

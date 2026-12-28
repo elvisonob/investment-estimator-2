@@ -19,18 +19,20 @@ export default function InvestmentChart({
   financialResults,
 }: InvestmentChartProps) {
   return (
-    <section className="w-full my-6 p-4 md:p-6 rounded-lg bg-[#263a33]">
-      <h2 className="text-lg font-bold mb-6">Projected Investment Growth</h2>
+    <section className="w-full my-6 p-4 md:p-6 rounded-lg bg-white dark:bg-[#263a33] shadow-sm dark:shadow-none">
+      <h2 className="text-lg font-bold mb-6 text-gray-900 dark:text-[#e1eeeb]">
+        Projected Investment Growth
+      </h2>
 
       <div className="w-full h-64 md:h-80">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={financialResults}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#40554d" />
+            <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" />
 
-            <XAxis dataKey="year" stroke="#c2e9e0" minTickGap={25} />
+            <XAxis dataKey="year" stroke="var(--chart-axis)" minTickGap={25} />
 
             <YAxis
-              stroke="#c2e9e0"
+              stroke="var(--chart-axis)"
               tickFormatter={(value) => formatter.format(value)}
               width={85}
             />
@@ -38,8 +40,10 @@ export default function InvestmentChart({
             <Tooltip
               formatter={(value) => formatter.format(Number(value))}
               contentStyle={{
-                backgroundColor: '#1a1f1d',
-                borderColor: '#76c0ae',
+                backgroundColor: 'var(--chart-tooltip)',
+                borderColor: 'var(--chart-border)',
+                color: 'var(--chart-axis)',
+                borderRadius: '8px',
               }}
             />
 
@@ -49,7 +53,7 @@ export default function InvestmentChart({
               type="monotone"
               dataKey="valueEndOfYear"
               name="Investment Value"
-              stroke="#83e6c0"
+              stroke="var(--chart-investment)"
               strokeWidth={3}
               dot={false}
             />
@@ -58,7 +62,7 @@ export default function InvestmentChart({
               type="monotone"
               dataKey="investedCapital"
               name="Invested Capital"
-              stroke="#7dd3fc"
+              stroke="var(--chart-capital)"
               strokeWidth={2}
               dot={false}
             />
