@@ -26,7 +26,7 @@ export default function Header() {
         </text>
       </svg>
 
-      <h1 className="font-bold text-2xl md:text-4xl">Investment Calculator</h1>
+      <h1 className="font-bold text-2xl md:text-4xl">Investment Estimator</h1>
     </header>
   );
 }
